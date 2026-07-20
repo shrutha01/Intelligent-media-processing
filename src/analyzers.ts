@@ -11,14 +11,16 @@ export function getHash(path: string) {
 
 export async function checkBlur(path: string): Promise<Issue | null> {
   const stats = await sharp(path).stats()
-  const mean = stats.channels[0].mean
 
-  if (mean < 50) {
+  // Use standard deviation as sharpness approximation
+  const stdDev = stats.channels[0].stdev
+
+  if (stdDev < 20) {
     return {
       type: "blurry",
       severity: "high",
       confidence: 0.8,
-      message: "Low sharpness detected"
+      message: "Low edge contrast detected (possible blur)"
     }
   }
 
