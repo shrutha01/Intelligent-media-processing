@@ -197,11 +197,21 @@ Server runs at:
 http://localhost:3000
 
 ---
+## Sample Images
+
+The `sample-images/` folder contains:
+
+- test1.png – Normal image
+- test2.jpg – Low light + blur test
+- test3.avif – Duplicate test
+- test4.png – Screenshot test
+
+---
 
 ## Example Test
 
 Upload image:
-curl -X POST -F "image=@test.png" http://localhost:3000/upload
+curl -X POST -F "image=@test1.png" http://localhost:3000/upload
 
 Check status:
 curl http://localhost:3000/status/<id>
@@ -278,6 +288,15 @@ AI-generated code was:
 - Validated through live endpoint testing
 
 Critical architectural decisions were reasoned independently.
+
+---
+
+## Assumptions
+
+- Images are vehicle photos from field agents
+- Heuristic detection is acceptable over ML
+- Local JSON DB is used for simplicity
+- Single-node deployment assumed
 
 ---
 
